@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth; /* ponytail: native smooth scroll, no JS lib */
+}
+
+body {
+  @apply bg-graphite-950 text-steel font-body antialiased;
+  /* subtle graphite vignette + noise-free industrial base */
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(255, 107, 0, 0.06), transparent 60%),
+    linear-gradient(180deg, #0b0c0e 0%, #0b0c0e 100%);
+  background-attachment: fixed;
+}
+
+/* Steel sheen sweep — reused by buttons and cards via .sheen wrapper */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+.sheen:hover::after {
+  animation: sheen 0.9s ease-out;
+}
+
+/* Section hairlines — brutalist grid feel */
+.hairline {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Acessibilidade: desliga movimento para quem pediu no sistema.
+   MotionConfig cuida do Framer; isto cobre o CSS (sheen, bounce, smooth-scroll). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .sheen:hover::after {
+    animation: none;
+  }
+}
