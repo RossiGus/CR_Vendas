@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Cartão de Visitas Digital — Carlos Rogério (Chapas de Inox)
 
 Site de página única (React + Vite + Tailwind + Framer Motion).
@@ -58,3 +59,6 @@ O rastreio já está programado ([`src/lib/track.js`](src/lib/track.js)) — só
 tem ferramenta ligada. Para ativar, cole no `<head>` do `index.html` o script do
 **Plausible** ou do **Google Analytics (gtag)**. Os cliques no WhatsApp passam a
 ser contados sozinhos (evento `whatsapp_click`).
+=======
+# CR_Vendas
+>>>>>>> 992a896cf92f31ca5d680fd09a8e26f5d77b175a
