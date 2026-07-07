@@ -61,6 +61,10 @@ npm run build   # gera a pasta dist/ pronta pra publicar
 Publicar: suba a pasta `dist/` (ou o repositório) na **Vercel** ou **Netlify** —
 os dois detectam Vite automaticamente. Build: `npm run build`, saída: `dist`.
 
+## Link
+
+https://carlosrogerio.vercel.app/
+
 ## Medir cliques no WhatsApp (opcional)
 
 O rastreio já está programado ([`src/lib/track.js`](src/lib/track.js)) — só não
